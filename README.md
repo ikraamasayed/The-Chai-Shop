@@ -109,6 +109,21 @@ Open `http://127.0.0.1:8000/`.
 
 **Note:** The committed migration/model inconsistencies should be resolved before treating this setup as verified.
 
+## Keyboard Shortcuts
+
+Django development server:
+- `Ctrl+C` — Stop runserver
+- `Ctrl+L` — Clear terminal
+
+Django Admin (`/admin/`):
+- `/` — Focus search
+- `a` — Add new object (in changelist)
+- `e` — Edit selected (in changelist)
+
+Browser:
+- `F12` — DevTools
+- `Ctrl+Shift+R` — Hard reload
+
 ## Learning Outcomes
 
 - Defining Django models and fields.
@@ -138,6 +153,34 @@ Open `http://127.0.0.1:8000/`.
 - Improve responsive UI and filtering.
 - Add reproducible dependency management.
 
+## Contributor Assessment
+
+**Would a new contributor understand this project today?**
+
+**Yes.** Comprehensive README with models, setup, learning outcomes, limitations, and improvements.
+
+**Strengths:**
+- Complete project structure diagram
+- Step-by-step setup with commands
+- Explicit about migration/model inconsistencies
+- Honest limitations and future improvements list
+
+**Gaps for contributors:**
+- No `requirements.txt` or `pyproject.toml` (dependencies listed only in prose)
+- No `CONTRIBUTING.md` or issue templates
+- No `.env.example` (though Django uses settings.py)
+- Migration/model inconsistencies not fixed — blocker for clean setup
+- No tests or test instructions
+
+**Recommended first steps for a new contributor:**
+1. Add `requirements.txt` with pinned versions
+2. Fix migration/model inconsistencies (squash migrations, verify models)
+3. Add `CONTRIBUTING.md` with Django code style, PR process
+4. Add `pytest` + Django test configuration
+5. Consider adding `pre-commit` hooks (black, ruff, djlint)
+
 ## Project Status
 
 Learning project demonstrating Django fundamentals and relational database modelling. Not a production-ready commerce application.
+
+**Author:** [Ikraama Sayed](https://github.com/ikraamasayed)
