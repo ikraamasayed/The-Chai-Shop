@@ -1,186 +1,71 @@
 # The Chai Shop
 
-A Django learning project for managing chai varieties and exploring relational database modelling through the Django ORM.
+A small Django site built to practise the parts of Django that matter in real work: models with one-to-one, one-to-many and many-to-many relationships, migrations, views, templates, media uploads, forms and the admin.
 
-## Overview
+You can browse chai varieties, open one, and search for stores that serve it.
 
-The Chai Shop is a server-rendered Django application that displays chai varieties, provides individual detail pages, and allows users to find stores offering a selected chai variety.
+## What it does
 
-The project explores Django models, relationships, migrations, views, templates, media handling, and Django Admin.
+- `/chai/` lists every chai variety with its image, description and type.
+- `/chai/<id>/` shows one variety.
+- `/chai/chai_stores/` takes a chai variety and lists the stores that serve it.
+- `/admin/` manages varieties, reviews, stores and certificates.
+- `/`, `/about/`, `/contact/` are simple pages from the same project.
 
-## Tech Stack
+## Models
 
-- Python
-- Django 5.2.6
-- SQLite
-- Django ORM
-- Django Templates
-- Tailwind CSS 4
-- Node.js and npm
+| Model | Relationship | Fields |
+|---|---|---|
+| `ChaiVariety` | the centre of the schema | name, image, date added, type (masala, ginger, kiwi, plain, elaichi), description |
+| `ChaiReview` | many-to-one to `ChaiVariety`, many-to-one to Django's `User` | rating, comment, date added |
+| `Store` | many-to-many to `ChaiVariety` | name, location |
+| `ChaiCertificate` | one-to-one to `ChaiVariety` | certificate number, issued date, valid until |
 
-## Features
+## Stack
 
-- Browse chai varieties.
-- View individual chai details.
-- Store and display chai images.
-- Search stores by chai variety.
-- Manage chai data through Django Admin.
-- Demonstrate one-to-one, one-to-many, and many-to-many relationships.
+- Python, Django 5.2
+- SQLite (a seeded `db.sqlite3` is committed, with three chai varieties)
+- Django ORM, templates and admin
+- Tailwind CSS through `django-tailwind`, plus `django-browser-reload` in development
 
-## Database Models
+## Layout
 
-| Model | Purpose |
-|---|---|
-| ChaiVariety | Stores chai details and images |
-| ChaiReview | Stores user reviews and ratings |
-| Store | Stores locations and available chai varieties |
-| ChaiCertificate | Stores certificate information |
-
-## Project Structure
-
-```text
-The-Chai-Shop/
-├── chaiaurdjango/
-│   ├── chai/
-│   │   ├── migrations/
-│   │   ├── templates/
-│   │   ├── models.py
-│   │   ├── views.py
-│   │   ├── urls.py
-│   │   ├── forms.py
-│   │   └── admin.py
-│   ├── chaiaurdjango/
-│   │   ├── settings.py
-│   │   ├── urls.py
-│   │   └── views.py
-│   ├── templates/
-│   ├── media/
-│   ├── static/
-│   └── manage.py
-└── README.md
+```
+chaiaurdjango/
+  manage.py
+  chaiaurdjango/        # settings, root urls, home/about/contact views
+  chai/                 # the app: models, views, forms, admin, migrations, templates
+  theme/                # django-tailwind theme app
+  templates/            # base layout and the three site pages
+  media/chais/          # chai images used by the seeded rows
+  db.sqlite3            # seeded database
 ```
 
 ## Setup
 
-### 1. Clone the repository
+There is no `requirements.txt` in the repo yet, so install the four packages directly:
 
 ```bash
 git clone https://github.com/ikraamasayed/The-Chai-Shop.git
 cd The-Chai-Shop/chaiaurdjango
-```
-
-### 2. Create a virtual environment
-
-```bash
-uv venv
-```
-
-Activate on Windows:
-
-```powershell
-.venv\Scripts\activate
-```
-
-### 3. Install dependencies
-
-Install Django, Pillow, django-tailwind, and django-browser-reload, along with the compatible versions of their dependencies.
-
-A dependency manifest should be added to this repository to make installation reproducible.
-
-### 4. Apply migrations
-
-```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install django django-tailwind django-browser-reload pillow
 python manage.py migrate
-```
-
-### 5. Create an administrator
-
-```bash
-python manage.py createsuperuser
-```
-
-### 6. Run the development server
-
-```bash
 python manage.py runserver
 ```
 
-Open `http://127.0.0.1:8000/`.
+Open http://127.0.0.1:8000/chai/. The committed database already has three varieties pointing at the images in `media/chais/`, so the page has content without any setup. Create a superuser with `python manage.py createsuperuser` if you want the admin.
 
-**Note:** The committed migration/model inconsistencies should be resolved before treating this setup as verified.
+`settings.py` sets `NPM_BIN_PATH` to a Windows path. It is only used by the `tailwind` management commands, so on macOS or Linux you can leave it alone unless you plan to rebuild the CSS; the compiled stylesheet is already in `theme/static/css/dist/`.
 
-## Keyboard Shortcuts
+## Status
 
-Django development server:
-- `Ctrl+C` — Stop runserver
-- `Ctrl+L` — Clear terminal
+A learning project, written by following the Chai aur Django tutorial series and then extending it. It runs and the relationships work. Honest gaps:
 
-Django Admin (`/admin/`):
-- `/` — Focus search
-- `a` — Add new object (in changelist)
-- `e` — Edit selected (in changelist)
+- No `requirements.txt`, and `.gitignore` is empty, so `__pycache__/*.pyc` files are committed.
+- `python manage.py migrate` reports a model change in the `chai` app that has no migration yet.
+- Tailwind is wired for development (the `django-browser-reload` route is in `urls.py`); there is no production settings split, no tests, and no deployment config.
+- Reviews and certificates are modelled and manageable in the admin, but there is no public page for them.
 
-Browser:
-- `F12` — DevTools
-- `Ctrl+Shift+R` — Hard reload
-
-## Learning Outcomes
-
-- Defining Django models and fields.
-- Implementing ForeignKey, OneToOneField, and ManyToManyField relationships.
-- Using Django ORM queries.
-- Creating views and URL configurations.
-- Rendering database records through Django templates.
-- Handling media files and image fields.
-- Managing application data through Django Admin.
-- Integrating Tailwind CSS into a Django project.
-
-## Limitations
-
-- No REST API.
-- No shopping cart or checkout.
-- Review and certificate workflows are not implemented.
-- No automated application tests.
-- Development configuration requires cleanup.
-
-## Future Improvements
-
-- Implement user reviews with rating validation.
-- Add authentication and authorization.
-- Add CRUD operations for chai varieties and stores.
-- Build a REST API using Django REST Framework.
-- Add automated tests.
-- Improve responsive UI and filtering.
-- Add reproducible dependency management.
-
-## Contributor Assessment
-
-**Would a new contributor understand this project today?**
-
-**Yes.** Comprehensive README with models, setup, learning outcomes, limitations, and improvements.
-
-**Strengths:**
-- Complete project structure diagram
-- Step-by-step setup with commands
-- Explicit about migration/model inconsistencies
-- Honest limitations and future improvements list
-
-**Gaps for contributors:**
-- No `requirements.txt` or `pyproject.toml` (dependencies listed only in prose)
-- No `CONTRIBUTING.md` or issue templates
-- No `.env.example` (though Django uses settings.py)
-- Migration/model inconsistencies not fixed — blocker for clean setup
-- No tests or test instructions
-
-**Recommended first steps for a new contributor:**
-1. Add `requirements.txt` with pinned versions
-2. Fix migration/model inconsistencies (squash migrations, verify models)
-3. Add `CONTRIBUTING.md` with Django code style, PR process
-4. Add `pytest` + Django test configuration
-5. Consider adding `pre-commit` hooks (black, ruff, djlint)
-
-## Project Status
-
-Learning project demonstrating Django fundamentals and relational database modelling. Not a production-ready commerce application.
-
-**Author:** [Ikraama Sayed](https://github.com/ikraamasayed)
+**Author:** [Ikrama Sayed](https://github.com/ikraamasayed)
