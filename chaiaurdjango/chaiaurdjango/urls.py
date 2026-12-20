@@ -30,6 +30,7 @@ urlpatterns = [
     path('about/',views.about,name="about"),
     path('contact/',views.contact,name="contact"),
     path('chai/',include('chai.urls')),
+    path('api/',include('chai.api_urls')),
 
 
     path("__reload__/", include("django_browser_reload.urls")),
